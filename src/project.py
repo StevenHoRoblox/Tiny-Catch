@@ -54,3 +54,56 @@ def load_save(path):
         print("Could not read save file.")
 
     return inventory, collection
+
+class Game:
+    def __init__(self, save_file=SAVE_FILE):
+        pygame.init()
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        pygame.display.set_caption("Tiny Catch")
+        self.clock = pygame.time.Clock()
+        self.fonts = {}
+
+        for size in [14, 16, 18, 20, 24, 28, 34, 44]:
+            self.fonts[size] = pygame.font.Font(None, size + 5)
+
+        self.images = {}
+
+        for name in CREATURE_RARITY:
+            path = os.path.join(ASSETS, "creatures", filename(name))
+            self.images[name] = pygame.image.load(path).convert_alpha()
+
+        self.pack_images = {}
+
+        for rarity in PACK_RARITIES:
+            path = os.path.join(ASSETS, "packs", filename(rarity))
+            self.pack_images[rarity] = pygame.image.load(path).convert_alpha()
+
+        self.save_file = str(save_file)
+        self.inventory, self.collection = load_save(self.save_file)
+        self.save_error = False
+        self.running = True
+        self.page = "Fishing"
+        self.hook_x = float(PLAY_AREA.centerx)
+        self.hook_y = float(SURFACE - 6)
+        self.rod_x = self.hook_x
+        self.cast_state = "ready"
+        self.caught = None
+        self.packs = []
+        self.toast = "Ready to fish."
+        self.spin = None
+        self.scroll = 0
+        self.spawn_packs()
+    
+    def save(self):
+        try:
+            temp = os.path.splitext(self.save_file)[0] + ".tmp"
+            data = {"packs": self.inventory, "collection": self.collection}
+
+            with open(temp, "w", encoding="utf-8") as file:
+                json.dump(data, file, indent=2)
+
+            os.replace(temp, self.save_file)
+            self.save_error = False
+
+        except OSError:
+            self.save_error = True
