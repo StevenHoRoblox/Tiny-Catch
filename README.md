@@ -16,7 +16,6 @@ There are four types of card packs: Common, Uncommon, Rare, and Legendary. The r
 
 I wanted to keep the visuals simple with flat colors and MS Paint-style drawings. The different rarity colors make it easier to tell the packs and creatures apart. The collection is shown on one scrollable page, and the game automatically saves the number of packs and creatures collected. This project relates to digital arts and media through 2D sprite art, animation, interface design, and interactive gameplay.
 
-The main challenges were figuring out how to move the hook and detect collisions, set up different random chances, and keep track of the inventory between sessions. I used functions, dictionaries, loops, conditionals, file input and output, and the Pygame game loop. In the future, I would like to add more creatures, fishing locations, and improvements to the pack opening animation.
 
 ## Project files
 
