@@ -107,3 +107,68 @@ class Game:
 
         except OSError:
             self.save_error = True
+
+    def text(self, wording, x, y, size=18, color=INK, center=False):
+        image = self.fonts[size].render(str(wording), True, color)
+        rect = image.get_rect()
+
+        if center:
+            rect.center = (x, y)
+        else:
+            rect.topleft = (x, y)
+
+        self.screen.blit(image, rect)
+
+    def panel(self, rect, color=PAPER, outline=INK):
+        pygame.draw.rect(self.screen, color, rect)
+        pygame.draw.rect(self.screen, outline, rect, 2)
+
+    def sprite(self, image, rect):
+        width, height = image.get_size()
+        ratio = min(rect.width / width, rect.height / height)
+        dimensions = (int(width * ratio), int(height * ratio))
+        scaled = pygame.transform.scale(image, dimensions)
+        self.screen.blit(scaled, scaled.get_rect(center=rect.center))
+
+    def button(self, rect, label, active=True, selected=False):
+        fill = (235, 235, 235)
+        color = INK
+
+        if not active:
+            fill = (190, 190, 190)
+            color = MUTED
+        elif selected:
+            fill = (255, 240, 130)
+        elif rect.collidepoint(pygame.mouse.get_pos()):
+            fill = (192, 222, 255)
+
+        self.panel(rect, fill)
+        self.text(label, rect.centerx, rect.centery, 18, color, True)
+
+        def spawn_packs(self):
+        self.packs.clear()
+
+        for i in range(9):
+            rarity = random_pack()
+            tier = PACK_RARITIES.index(rarity)
+            min_depth = [45, 85, 150, 240][tier]
+            y = random.randint(SURFACE + min_depth, BOTTOM - 22)
+            x = PLAY_AREA.left + 42 + i * (PLAY_AREA.width - 84) / 8
+
+            self.packs.append({
+                "rarity": rarity,
+                "x": x,
+                "y": y,
+                "vx": random.choice([-1, 1]) * (32 + 19 * tier)
+            })
+
+    def pack_position(self, pack):
+        return (int(pack["x"]), int(pack["y"]))
+    def cast(self):
+        if self.page != "Fishing" or self.cast_state != "ready":
+            return
+
+        self.rod_x = self.hook_x
+        self.cast_state = "down"
+        self.caught = None
+        self.toast = "Fishing..."
