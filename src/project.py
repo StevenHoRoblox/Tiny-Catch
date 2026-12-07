@@ -356,3 +356,126 @@ class Game:
         )
 
         self.text(self.toast, 24, 665, 16, TEAL)
+    def start_spin(self, rarity):
+        if self.spin or self.inventory[rarity] <= 0:
+            return
+
+        self.inventory[rarity] -= 1
+        fish = open_pack(rarity)
+        new = self.collection[fish] == 0
+        self.collection[fish] += 1
+        self.save()
+
+        pool = []
+
+        for i in range(len(RARITIES)):
+            if DROP_CHANCES[rarity][i] > 0 and RARITIES[i] != "Unknown":
+                pool.extend(CREATURES[RARITIES[i]])
+
+        self.spin = {
+            "fish": fish,
+            "pack": rarity,
+            "elapsed": 0.0,
+            "display": fish,
+            "next_flash": 0.0,
+            "new": new,
+            "pool": pool
+        }
+    def pack_rect(self, i):
+        return pygame.Rect(22 + i * 242, 156, 229, 266)
+
+    def packs_page(self):
+        for i, rarity in enumerate(PACK_RARITIES):
+            rect = self.pack_rect(i)
+            self.panel(rect, PAPER, COLORS[rarity])
+
+            self.text(
+                f"{rarity} Pack", rect.centerx,
+                rect.top+28, 24, COLORS[rarity], True
+            )
+
+            self.sprite(
+                self.pack_images[rarity],
+                pygame.Rect(rect.x+44, rect.y+48, rect.width-88, 112)
+            )
+
+            self.text(
+                f"Owned: {self.inventory[rarity]}",
+                rect.centerx, rect.y+183, 20, center=True
+            )
+
+            self.button(
+                pygame.Rect(rect.x+14, rect.bottom-57, rect.width-28, 43),
+                f"Open [{i+1}]",
+                active=self.inventory[rarity] > 0
+            )
+
+        self.panel(pygame.Rect(22, 439, 955, 213), PAPER)
+        self.text("Drop chances (%)", 39, 452, 24)
+
+        xs = [282, 464, 646, 828]
+
+        for i, rarity in enumerate(PACK_RARITIES):
+            self.text(rarity, xs[i], 493, 18, COLORS[rarity], True)
+
+        for row, rarity in enumerate(RARITIES):
+            y = 518 + row * 23
+            self.text(rarity, 43, y-10, 16, COLORS[rarity])
+
+            for col, pack in enumerate(PACK_RARITIES):
+                self.text(
+                    f"{DROP_CHANCES[pack][row]:g}%",
+                    xs[col], y, 16, INK, True
+                )
+    def spin_panel(self):
+        spin = self.spin
+        finished = spin["elapsed"] >= 2.5
+        fish = spin["display"]
+        rarity = CREATURE_RARITY[fish]
+
+        box = pygame.Rect(277, 130, 446, 445)
+        self.panel(box, (255, 245, 185), COLORS[rarity])
+
+        heading = "Opening " + spin["pack"] + " Pack..."
+
+        if finished:
+            heading = "You caught!"
+
+        self.text(heading, WIDTH//2, 165, 28, center=True)
+        self.panel(
+            pygame.Rect(316, 198, 368, 242),
+            WHITE, COLORS[rarity]
+        )
+
+        self.sprite(
+            self.images[fish],
+            pygame.Rect(338, 211, 324, 178)
+        )
+
+        self.text(fish, WIDTH//2, 405, 24, INK, True)
+        self.text(rarity.upper(), WIDTH//2, 461, 24, COLORS[rarity], True)
+
+        if finished:
+            message = f"Duplicate! Owned: {self.collection[fish]}"
+
+            if spin["new"]:
+                message = "NEW DISCOVERY!"
+
+            self.text(message, WIDTH//2, 494, 18, COLORS[rarity], True)
+            self.button(
+                pygame.Rect(365, 520, 270, 42),
+                "Continue [SPACE]"
+            )
+
+        else:
+            pygame.draw.rect(
+                self.screen, (210, 210, 210),
+                (335, 535, 330, 12)
+            )
+
+            progress = max(1, int(330 * spin["elapsed"] / 2.5))
+
+            pygame.draw.rect(
+                self.screen, COLORS[rarity],
+                (335, 535, progress, 12)
+            )
