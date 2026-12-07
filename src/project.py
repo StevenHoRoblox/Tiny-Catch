@@ -172,3 +172,187 @@ class Game:
         self.cast_state = "down"
         self.caught = None
         self.toast = "Fishing..."
+    def update(self, dt, steer=0):
+        if self.spin:
+            spin = self.spin
+            spin["elapsed"] += dt
+
+            if spin["elapsed"] < 2.5 and spin["elapsed"] >= spin["next_flash"]:
+                spin["display"] = random.choice(spin["pool"])
+                spin["next_flash"] = spin["elapsed"] + 0.13
+            elif spin["elapsed"] >= 2.5:
+                spin["display"] = spin["fish"]
+
+        for pack in self.packs:
+            pack["x"] += pack["vx"] * dt
+
+            if pack["x"] > PLAY_AREA.right - 30:
+                pack["x"] = PLAY_AREA.right - 30
+                pack["vx"] *= -1
+            elif pack["x"] < PLAY_AREA.left + 30:
+                pack["x"] = PLAY_AREA.left + 30
+                pack["vx"] *= -1
+
+        if self.page == "Fishing":
+            speed = 250
+
+            if self.cast_state == "ready":
+                speed = 310
+
+            self.hook_x += steer * speed * dt
+
+            if self.hook_x < PLAY_AREA.left + 24:
+                self.hook_x = PLAY_AREA.left + 24
+            elif self.hook_x > PLAY_AREA.right - 24:
+                self.hook_x = PLAY_AREA.right - 24
+
+        if self.cast_state == "ready":
+            self.rod_x = self.hook_x
+            return
+
+        if self.cast_state == "down":
+            self.hook_y += 175 * dt
+
+            if self.hook_y >= BOTTOM:
+                self.cast_state = "up"
+
+        elif self.cast_state == "up":
+            self.hook_y -= 200 * dt
+
+            if self.hook_y <= SURFACE - 6:
+                self.hook_y = SURFACE - 6
+                self.cast_state = "ready"
+
+                if self.caught:
+                    self.inventory[self.caught] += 1
+                    self.toast = "Caught a " + self.caught + " Pack!"
+                    self.save()
+                else:
+                    self.toast = "No catch."
+
+                self.caught = None
+                self.spawn_packs()
+                return
+
+        if not self.caught:
+            hook = pygame.Rect(
+                int(self.hook_x) - 12,
+                int(self.hook_y) - 12,
+                24, 24
+            )
+
+            for pack in self.packs:
+                target = pygame.Rect(0, 0, 42, 58)
+                target.center = self.pack_position(pack)
+
+                if hook.colliderect(target):
+                    self.caught = pack["rarity"]
+                    self.packs.remove(pack)
+                    self.cast_state = "up"
+                    self.toast = "Reeling in a " + self.caught + " Pack!"
+                    break
+    def draw_water(self):
+        self.panel(PLAY_AREA, (152, 210, 254))
+
+        shades = [
+            (70, 185, 245),
+            (45, 150, 220),
+            (35, 115, 200),
+            (28, 77, 150)
+        ]
+
+        for i, shade in enumerate(shades):
+            top = SURFACE + i * 111
+
+            pygame.draw.rect(
+                self.screen, shade,
+                (WATER.left + 2, top, WATER.width - 4,
+                 min(111, WATER.bottom - top - 2))
+            )
+
+        pygame.draw.rect(
+            self.screen, SAND,
+            (WATER.left + 2, WATER.bottom - 17,
+             WATER.width - 4, 15)
+        )
+
+        pygame.draw.rect(self.screen, INK, PLAY_AREA, 2)
+
+        x = int(self.rod_x)
+
+        pygame.draw.polygon(
+            self.screen, (151, 94, 52),
+            [(x-36, SURFACE-24), (x+36, SURFACE-24),
+             (x+22, SURFACE-4), (x-23, SURFACE-4)]
+        )
+
+        pygame.draw.polygon(
+            self.screen, INK,
+            [(x-36, SURFACE-24), (x+36, SURFACE-24),
+             (x+22, SURFACE-4), (x-23, SURFACE-4)], 2
+        )
+
+        pygame.draw.line(
+            self.screen, INK,
+            (x-17, SURFACE-25), (x, SURFACE-53), 4
+        )
+
+        hook = (int(self.hook_x), int(self.hook_y))
+
+        pygame.draw.line(
+            self.screen, INK, (x, SURFACE-53), hook, 2
+        )
+
+        for pack in self.packs:
+            rect = pygame.Rect(0, 0, 42, 58)
+            rect.center = self.pack_position(pack)
+            self.sprite(self.pack_images[pack["rarity"]], rect)
+
+        if self.caught:
+            rect = pygame.Rect(0, 0, 47, 64)
+            rect.midtop = (hook[0], hook[1] + 6)
+            self.sprite(self.pack_images[self.caught], rect)
+
+        pygame.draw.lines(
+            self.screen, INK, False,
+            [(hook[0], hook[1]-5),
+             (hook[0], hook[1]+7),
+             (hook[0]+6, hook[1]+7),
+             (hook[0]+6, hook[1]+2)], 3
+        )
+    def fishing_page(self):
+        self.draw_water()
+        self.panel(pygame.Rect(723, 142, 255, 512))
+        self.text("Move: A / D or arrow keys", 740, 173, 16)
+
+        cast_label = "Fishing..."
+
+        if self.cast_state == "ready":
+            cast_label = "Cast [SPACE]"
+
+        self.button(
+            pygame.Rect(740, 283, 220, 46),
+            cast_label,
+            active=self.cast_state == "ready"
+        )
+
+        self.text("Pack inventory", 740, 351, 24)
+
+        for i, rarity in enumerate(PACK_RARITIES):
+            y = 383 + i * 46
+            self.sprite(
+                self.pack_images[rarity],
+                pygame.Rect(742, y, 25, 34)
+            )
+            self.text(rarity, 779, y+5, 18, COLORS[rarity])
+            self.text(
+                str(self.inventory[rarity]),
+                945, y+6, 18, center=True
+            )
+
+        self.button(
+            pygame.Rect(740, 588, 220, 46),
+            "Open packs [P]"
+        )
+
+        self.text(self.toast, 24, 665, 16, TEAL)
