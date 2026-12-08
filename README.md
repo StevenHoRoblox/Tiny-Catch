@@ -2,7 +2,7 @@
 
 ## Demo
 
-Demo Video: 
+Video: https://www.youtube.com/watch?v=W84JJLCgpTk
 
 ## GitHub Repository
 
@@ -10,7 +10,7 @@ GitHub Repo: https://github.com/StevenHoRoblox/Tiny-Catch
 
 ## Description
 
-Tiny Catch is a 2D fishing and card collecting game made using Python and Pygame. Instead of catching fish directly, the player moves a fishing hook around the water to catch card packs. These packs can then be opened to receive random creatures that are added to the player's collection. The main goal of the game is to discover all 51 creatures, ranging from ordinary fish to prehistoric creatures, mythical sea monsters, and cryptids.
+Tiny Catch is a 2D fishing and card collecting game made using both Python & Pygame. Instead of catching fish directly, the player moves a fishing hook around the water to catch card packs. These packs can then be opened to receive random creatures that are added to the player's collection. The main goal of the game is to discover all 51 creatures, ranging from ordinary fish to prehistoric creatures, mythical sea monsters, and cryptids (Unknown & Exotic fish).
 
 There are four types of card packs: Common, Uncommon, Rare, and Legendary. Rarer packs appear less often, move faster, and are found deeper in the water, making them more difficult to catch. Each pack has different chances of giving the player a Common, Uncommon, Rare, Legendary, Exotic, or Unknown creature. The pack opening animation cycles through different creatures before revealing the reward. Players can also collect duplicates, and their progress is automatically saved so they can continue playing the next time they open the game.
 
@@ -18,7 +18,7 @@ There are four types of card packs: Common, Uncommon, Rare, and Legendary. Rarer
 
 I wanted Tiny Catch to have a simple and casual feel, similar to older 2D browser games. The visuals use flat colors, simple shapes, and MS Paint-style creature and card pack sprites. I chose different colors for each rarity so players can easily recognize which packs and creatures are more valuable. The collection is organized into one scrollable page, allowing players to see what they have discovered without switching between multiple menus. Undiscovered creatures are shown with question marks to give players something to work toward.
 
-The game combines 2D sprite art, design, animation, and programming, which makes it relevant to digital arts and media. One of the main challenges was making the fishing hook interact with moving packs while keeping track of the different rarity chances and the player's collection. I used concepts from the course such as functions, conditionals, loops, lists, dictionaries, random numbers, file input and output, and the Pygame game loop.
+The game combines 2D sprite art, design, animation, and programming, which makes it relevant to digital arts and media. One of the main challenges was making the fishing hook interact with moving packs while keeping track of the different rarity chances and the player's collection. I used concepts from the course such as functions, conditionals, loops, lists, dictionaries, random numbers, file input and output,Pygame game loop, and other research materials from the internet.
 
 ## Project Files
 
@@ -34,7 +34,7 @@ The game combines 2D sprite art, design, animation, and programming, which makes
 
 ## Future Improvements
 
-If I had more time to work on Tiny Catch, I would like to add more fishing locations, creatures, and pack opening animations. Different locations could have their own selection of packs and creatures, giving players more reasons to explore. I would also like to add sound effects, improve the fishing animations, and adjust the rarity chances based on playtesting so that collecting the rarer creatures feels rewarding without becoming too repetitive.
+If I had more time to develop the game, I would have included more creatures, fishing locations, sound effects, and animations. I also attempted to implement a currency system that would allow players to sell their fish for money, but I ended up removing it due to time constraints. I would like to revisit this feature in the future to give players more progression and ways to interact with their collection.
 
 ## How to Run
 
@@ -70,3 +70,4 @@ Progress is saved automatically in save.json.
 - https://docs.python.org/3/library/random.html - Randomizing card pack spawns and creature rarity chances.
 - https://docs.python.org/3/library/json.html - Saving and loading player inventory and collection progress.
 - https://www.youtube.com/watch?v=AY9MnQ4x3zk - Clear Code's beginner Pygame tutorial covering game development, movement, collision detection, and animations.
+- https://www.coolmathgames.com/ - Game mechanics references and UI ideas.
