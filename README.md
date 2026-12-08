@@ -27,7 +27,6 @@ The game combines 2D sprite art, design, animation, and programming, which makes
 - **assets/creatures/** contains the 51 individual PNG creature sprites used in the pack opening and collection screens.
 - **assets/packs/** contains the four PNG card pack sprites used in the fishing and pack inventory screens.
 - **requirements.txt** lists Pygame CE, the external Python library needed to run the game.
-- **play.bat** is an optional Windows launcher that installs the required library and starts the game.
 - **save.json** is created when the game saves progress. It stores the number of unopened packs and collected creatures.
 - **.gitignore** prevents local save files, the virtual environment, and Python cache files from being uploaded to GitHub.
 
