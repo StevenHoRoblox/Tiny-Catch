@@ -10,7 +10,7 @@ GitHub Repo: https://github.com/StevenHoRoblox/Tiny-Catch
 
 ## Description
 
-Tiny Catch is a 2D fishing and card collecting game made using both Python & Pygame. Instead of catching fish directly, the player moves a fishing hook around the water to catch card packs. These packs can then be opened to receive random creatures that are added to the player's collection. The main goal of the game is to discover all 51 creatures, ranging from ordinary fish to prehistoric creatures, mythical sea monsters, and cryptids (Unknown & Exotic fish).
+Tiny Catch is a 2D fishing and card collecting game made using both Python & Pygame. Instead of catching fish directly, the player moves a fishing hook around the water to catch card packs. These packs can then be opened to receive random creatures that are added to the player's collection. The main goal of the game is to discover all 51 creatures, ranging from ordinary fish to prehistoric creatures, mythical sea monsters, and cryptids (Unknown & Exotic rarity).
 
 There are four types of card packs: Common, Uncommon, Rare, and Legendary. Rarer packs appear less often, move faster, and are found deeper in the water, making them more difficult to catch. Each pack has different chances of giving the player a Common, Uncommon, Rare, Legendary, Exotic, or Unknown creature. The pack opening animation cycles through different creatures before revealing the reward. Players can also collect duplicates, and their progress is automatically saved so they can continue playing the next time they open the game.
 
@@ -18,7 +18,7 @@ There are four types of card packs: Common, Uncommon, Rare, and Legendary. Rarer
 
 I wanted Tiny Catch to have a simple and casual feel, similar to older 2D browser games. The visuals use flat colors, simple shapes, and MS Paint-style creature and card pack sprites. I chose different colors for each rarity so players can easily recognize which packs and creatures are more valuable. The collection is organized into one scrollable page, allowing players to see what they have discovered without switching between multiple menus. Undiscovered creatures are shown with question marks to give players something to work toward.
 
-The game combines 2D sprite art, design, animation, and programming, which makes it relevant to digital arts and media. One of the main challenges was making the fishing hook interact with moving packs while keeping track of the different rarity chances and the player's collection. I used concepts from the course such as functions, conditionals, loops, lists, dictionaries, random numbers, file input and output,Pygame game loop, and other research materials from the internet.
+One of the main challenges was making the fishing hook interact with moving packs while keeping track of the different rarity chances and the player's collection. I used concepts from the course such as functions, conditionals, loops, lists, dictionaries, random numbers, file input and output,Pygame game loop, and other research materials from the internet.
 
 ## Project Files
 
